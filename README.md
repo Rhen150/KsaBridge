@@ -1,5 +1,7 @@
 # KsaBridge
 
+By Rhen (GitHub [Rhen150](https://github.com/Rhen150)).
+
 An MCP server for Kitten Space Agency: lets an agent (Claude Code, or any MCP client) drive a game that is
 already running. Spawn a craft, set the warp, read the flight, aim the camera and take a picture, switch a
 mod's autopilot on, run a mod's in-game tests, all without restarting the game.
