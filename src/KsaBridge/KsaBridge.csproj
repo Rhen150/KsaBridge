@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>KsaBridge</RootNamespace>
+    <!-- StarMap loads "<EntryAssembly>.dll" named in mod.toml, so this must match it. Other mods also find the
+         Bridge type by this assembly name (KsaBridge.Bridge), so it must not change. -->
+    <AssemblyName>KsaBridge</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <KsaDir Condition="'$(KsaDir)' == ''">C:\Program Files\Kitten Space Agency\</KsaDir>
+    <StarMapDir Condition="'$(StarMapDir)' == ''">$(USERPROFILE)\Tools\StarMap\</StarMapDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="mod.toml" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+  <!-- Game and loader assemblies are already loaded at runtime; never copy them. -->
+  <ItemGroup>
+    <Reference Include="$(KsaDir)KSA.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Numerics.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Core.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Strings.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Collections.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.ImGui.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.ImGui.Abstractions.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Glfw.dll" Private="false" />
+    <Reference Include="$(KsaDir)BepuPhysics.dll" Private="false" />
+    <Reference Include="$(KsaDir)BepuUtilities.dll" Private="false" />
+    <Reference Include="$(KsaDir)Planet.Render.Core.dll" Private="false" />
+    <Reference Include="$(StarMapDir)StarMap.API.dll" Private="false" />
+    <Reference Include="$(StarMapDir)0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,7 @@
+# A code-only mod: StarMap loads the assembly, KSA has no content to read.
+name = "KsaBridge"
+
+assets = []
+
+[StarMap]
+EntryAssembly = "KsaBridge"
